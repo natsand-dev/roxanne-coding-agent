@@ -1,5 +1,6 @@
 import os
 import argparse
+from prompts import *
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -19,7 +20,7 @@ def main():
 
         messages = [types.Content(role="user",parts=[types.Part(text=args.user_prompt)])]
         client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(model='gemini-2.5-flash', contents=messages)
+        response = client.models.generate_content(model='gemini-2.5-flash', contents=messages, config=types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT))
         prompt_token_count = response.usage_metadata.prompt_token_count
         reply_token_count = response.usage_metadata.candidates_token_count
 
