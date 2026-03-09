@@ -1,5 +1,21 @@
 import os
+from google.genai import types
 from config import *
+
+schema_get_file_content = types.FunctionDeclaration(
+    name = "get_file_contents",
+    description = "Opens and reads the content of a target file",
+    parameters = types.Schema(
+        type = types.Type.OBJECT,
+        properties = {
+            "file_path" : types.Schema(
+                type = types.Type.STRING,
+                description = "Directory path to a file, relative to the working directory",
+            ),
+        },
+        required = ["file_path"],
+    ),
+)
 
 def get_file_content(working_directory,file_path):
 
